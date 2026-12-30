@@ -47,7 +47,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $message = "Semua field wajib diisi!";
             } elseif (
                 mb_strlen($id_kategori) > 4 ||
-                mb_strlen($nama_kategori) > 20 ||
+                mb_strlen($nama_kategori) > 20
             ) {
                 $message = "Panjang data melebihi batas kolom!";
             } else {
@@ -64,14 +64,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $message = "ID kategori sudah terdaftar!";
                 } else {
                     $stmt = $koneksi->prepare(
-                        "INSERT INTO tbl_kategori_0010
+                        "INSERT INTO tbl_kategori_010
                             (id_kategori, nama_kategori)
-                         VALUES (?, ?,)"
+                         VALUES (?, ?)"
                     );
                     $stmt->bind_param(
                         "ss",
                         $id_kategori,
-                        $nama_kategori,
+                        $nama_kategori
                     );
                     $stmt->execute();
                     $stmt->close();
@@ -90,13 +90,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $message = "Semua field wajib diisi!";
             } elseif (
                 mb_strlen($id_kategori) > 4 ||
-                mb_strlen($nama_kategori) > 20 ||
+                mb_strlen($nama_kategori) > 20
             ) {
                 $message = "Panjang data melebihi batas kolom!";
             } else {
                 $stmt = $koneksi->prepare(
                     "UPDATE tbl_kategori_010
-                     SET nama_kategori = ?,
+                     SET nama_kategori = ?
                      WHERE id_kategori = ?"
                 );
                 $stmt->bind_param(
@@ -127,7 +127,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($e->getCode() == 1451) {
             $message = "Data tidak dapat dihapus karena "
                      . "digunakan pada tabel lain.";
-        } elseif ($e->getCode() == 01062) {
+        } elseif ($e->getCode() == 1062) {
             $message = "ID kategori sudah terdaftar!";
         } else {
             error_log($e->getMessage());
@@ -185,7 +185,6 @@ $val_nama   = $edit_kategori['nama_kategori'] ?? ($_POST['nama_kategori'] ?? '')
         <nav>
             <ul>
                 <li><a href="index.php">Home</a></li>
-                <li><a href="kategori.php">Data kategori</a></li>
                 <li><a href="kategori.php">Data Kategori</a></li>
                 <li><a href="layanan.php">Data Layanan</a></li>
                 <li><a href="pesanan.php">Data Pesanan</a></li>
@@ -198,8 +197,7 @@ $val_nama   = $edit_kategori['nama_kategori'] ?? ($_POST['nama_kategori'] ?? '')
     <div class="sidebar">
         <h2>🐾 Jasa Bordir</h2>
         <a href="index.php">🏠 Dashboard</a>
-        <a href="kategori.php" class="active">👤 Data kategori</a>
-        <a href="kategori.php">📋 Data Kategori</a>
+        <a href="kategori.php" class="active">📋 Data Kategori</a>
         <a href="layanan.php">🤝 Data Layanan</a>
         <a href="pesanan.php">✂️ Data Pesanan</a>
         <a href="detail_pesanan.php">📝 Data Detail Pesanan</a>
@@ -302,7 +300,7 @@ $val_nama   = $edit_kategori['nama_kategori'] ?? ($_POST['nama_kategori'] ?? '')
                 <?php endwhile; ?>
             <?php else: ?>
                 <tr>
-                    <td colspan="5" style="text-align:center;">
+                    <td colspan="3" style="text-align:center;">
                         Belum ada data kategori.
                     </td>
                 </tr>
