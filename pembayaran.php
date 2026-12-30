@@ -173,7 +173,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if ($totalTrans <= 0) {
                 throw new RuntimeException("Pesanan ini belum memiliki detail layanan / total transaksi.");
             }
-            
+
             $sudahBayar = (float)($totalBayarPerPesanan[$pid] ?? 0.0);
             if ($edit && $hasJumlahBayarCol) {
                 $stmtOld = $koneksi->prepare("SELECT jumlah_bayar FROM tbl_pembayaran_010 WHERE id_pembayaran = ?");
@@ -383,3 +383,156 @@ $success = $_GET['success'] ?? '';
                     </option>
                 <?php endforeach; ?>
             </select>
+            
+            <label>Total Transaksi:</label>
+            <input id="total_transaksi" readonly>
+
+            <label>Total Pembayaran Sebelumnya:</label>
+            <input id="total_dibayar" readonly>
+
+            <label>Sisa Tagihan:</label>
+            <input id="sisa_tagihan" readonly>
+
+            <label for="tanggal_bayar">Tanggal Bayar:</label>
+            <input type="datetime-local" id="tanggal_bayar" name="tanggal_bayar"
+                   value="<?= aman($input['tanggal_bayar']); ?>" required>
+
+            <label for="metode_bayar">Metode Bayar:</label>
+            <select id="metode_bayar" name="metode_bayar" required>
+                <?php foreach ($metode as $m): ?>
+                    <option value="<?= aman($m); ?>" <?= $input['metode_bayar'] === $m ? 'selected' : ''; ?>>
+                        <?= aman($m); ?>
+                    </option>
+                <?php endforeach; ?>
+            </select>
+
+            <label for="jenis_pembayaran">Jenis Pembayaran:</label>
+            <select id="jenis_pembayaran" name="jenis_pembayaran">
+                <?php foreach ($jenis as $j): ?>
+                    <option value="<?= aman($j); ?>" <?= $input['jenis_pembayaran'] === $j ? 'selected' : ''; ?>>
+                        <?= aman($j); ?>
+                    </option>
+                <?php endforeach; ?>
+            </select>
+
+            <label for="jumlah_bayar">Jumlah Bayar (Rp):</label>
+            <input type="number" id="jumlah_bayar" name="jumlah_bayar" min="0.01" max="99999999.99" step="0.01"
+                   value="<?= aman($input['jumlah_bayar']); ?>" <?= !$hasJumlahBayarCol ? 'readonly' : ''; ?> required>
+
+            <label>Sisa Setelah Pembayaran:</label>
+            <input id="sisa_setelah" readonly>
+
+            <button type="submit"><?= $edit ? "💾 Update" : "✅ Tambah"; ?></button>
+            <?php if ($edit): ?>
+                <a href="pembayaran.php" class="btn-cancel">Batal</a>
+            <?php endif; ?>
+        </form>
+
+        <h3>📋 Daftar Pembayaran</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>ID Pembayaran</th>
+                    <th>ID Pesanan</th>
+                    <th>Pelanggan</th>
+                    <th>Tanggal Bayar</th>
+                    <th>Metode Bayar</th>
+                    <th>Jumlah Bayar</th>
+                    <th>Total Transaksi</th>
+                    <th>Total Dibayar</th>
+                    <th>Sisa Tagihan</th>
+                    <th>Status</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+            <tbody>
+            <?php if (!empty($allPembayaranRows)): ?>
+                <?php foreach ($allPembayaranRows as $r):
+                    $idBayar    = (string)($r['id_pembayaran'] ?? '');
+                    $pid        = (string)($r['id_pesanan'] ?? '');
+                    $tglBayar   = (string)($r['tanggal_bayar'] ?? '');
+                    $mtdBayar   = (string)($r['metode_bayar'] ?? '-');
+                    $infoPsn    = $ringkasanPesanan[$pid] ?? [
+                        'nama_pelanggan'  => '-',
+                        'total_transaksi' => 0.0
+                    ];
+                    $totalTrans = (float)$infoPsn['total_transaksi'];
+                    $jmlBayar   = $hasJumlahBayarCol ? (float)($r['jumlah_bayar'] ?? 0) : $totalTrans;
+                    $totalDibyr = (float)($totalBayarPerPesanan[$pid] ?? $jmlBayar);
+                    $sisa       = max(0.0, $totalTrans - $totalDibyr);
+                    $statusLunas = ($totalTrans > 0 && $sisa <= 0.01) ? 'Lunas' : 'Belum Lunas';
+                ?>
+                    <tr>
+                        <td><?= aman($idBayar); ?></td>
+                        <td><?= aman($pid); ?></td>
+                        <td><?= aman($infoPsn['nama_pelanggan']); ?></td>
+                        <td><?= aman($tglBayar); ?></td>
+                        <td><?= aman($mtdBayar); ?></td>
+                        <td><?= aman(rp($jmlBayar)); ?></td>
+                        <td><?= aman(rp($totalTrans)); ?></td>
+                        <td><?= aman(rp($totalDibyr)); ?></td>
+                        <td><?= aman(rp($sisa)); ?></td>
+                        <td><?= aman($statusLunas); ?></td>
+                        <td>
+                            <a href="pembayaran.php?edit=<?= urlencode($idBayar); ?>" class="btn-edit">Edit</a>
+                            <form method="POST" action="pembayaran.php" style="display:inline;"
+                                  onsubmit="return confirm('Yakin ingin menghapus data pembayaran ini?');">
+                                <input type="hidden" name="csrf_token" value="<?= aman($_SESSION['csrf_token']); ?>">
+                                <input type="hidden" name="aksi" value="delete">
+                                <input type="hidden" name="id_pembayaran" value="<?= aman($idBayar); ?>">
+                                <button type="submit" class="btn-delete">Hapus</button>
+                            </form>
+                        </td>
+                    </tr>
+                <?php endforeach; ?>
+            <?php else: ?>
+                <tr>
+                    <td colspan="11" style="text-align:center;">Belum ada data pembayaran.</td>
+                </tr>
+            <?php endif; ?>
+            </tbody>
+        </table>
+
+        <a href="index.php" class="btn-back">⬅️ Kembali ke Dashboard</a>
+    </div>
+
+    <script>
+        const psn = document.getElementById('id_pesanan');
+        const nominal = document.getElementById('jumlah_bayar');
+        const jenis = document.getElementById('jenis_pembayaran');
+        const rupiah = n => 'Rp ' + Number(n || 0).toLocaleString('id-ID', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+        function hitung(isiLunas = false) {
+            const opt = psn.selectedOptions[0];
+            const d = opt?.dataset || {};
+            const total = Number(d.total || 0);
+            const bayar = Number(d.bayar || 0);
+            const sisa = Math.max(0, total - bayar);
+
+            document.getElementById('total_transaksi').value = rupiah(total);
+            document.getElementById('total_dibayar').value = rupiah(bayar);
+            document.getElementById('sisa_tagihan').value = rupiah(sisa);
+
+            if (isiLunas && jenis.value === 'Pelunasan' && !nominal.readOnly) {
+                nominal.value = sisa > 0 ? sisa.toFixed(2) : '';
+            }
+
+            const inputVal = Number(nominal.value || 0);
+            document.getElementById('sisa_setelah').value = rupiah(Math.max(0, sisa - inputVal));
+        }
+
+        psn.addEventListener('change', () => hitung(true));
+        jenis.addEventListener('change', () => hitung(true));
+        nominal.addEventListener('input', () => hitung(false));
+        hitung(false);
+    </script>
+
+    <footer>
+        <p>&copy; 2026 My Website. All rights reserved.</p>
+        <p>
+            <a href="https://www.instagram.com/alvivida_?utm_source=qr&amp;igsh=c3d4OGlhZTlpZHdh" target="_blank" rel="noopener">Instagram</a>
+        </p>
+        <p>Contact: <a href="mailto:255920010010@umko.ac.id">255920010010@umko.ac.id</a></p>
+    </footer>
+</body>
+</html>
