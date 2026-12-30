@@ -347,13 +347,6 @@ $success = $_GET['success'] ?? '';
         <?php endif; ?>
 
         <div class="info-box">
-            <h4>📌 Ketentuan Transaksi & Pembayaran (Jasa Bordir)</h4>
-            <ul>
-                <li>Jumlah setiap layanan harus lebih dari 0; <strong>Subtotal = jumlah × tarif</strong>.</li>
-                <li><strong>Total transaksi</strong> = jumlah seluruh subtotal pada pesanan; <strong>Total pembayaran</strong> = jumlah seluruh pembayaran; <strong>Sisa tagihan</strong> = total transaksi − total pembayaran.</li>
-                <li>Atribut hasil perhitungan tidak disimpan permanen di tabel agar data tetap konsisten.</li>
-                <li>Metode pembayaran yang didukung: <strong>Tunai</strong>, <strong>Transfer</strong>, dan <strong>QRIS</strong> (langsung/pelunasan maupun bertahap/DP).</li>
-            </ul>
         </div>
 
         <form method="POST" action="pembayaran.php">
@@ -383,7 +376,7 @@ $success = $_GET['success'] ?? '';
                     </option>
                 <?php endforeach; ?>
             </select>
-            
+
             <label>Total Transaksi:</label>
             <input id="total_transaksi" readonly>
 

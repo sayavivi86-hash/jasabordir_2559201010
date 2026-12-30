@@ -70,7 +70,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $message = "ID pelanggan sudah terdaftar!";
                 } else {
                     $stmt = $koneksi->prepare(
-                        "INSERT INTO tbl_pelanggan_0010
+                        "INSERT INTO tbl_pelanggan_010
                             (id_pelanggan, nama_pelanggan, alamat, no_hp)
                          VALUES (?, ?, ?, ?)"
                     );
@@ -359,7 +359,7 @@ $val_hp     = $edit_pelanggan['no_hp']        ?? ($_POST['no_hp'] ?? '');
         <p>
             <a href="https://www.instagram.com/alvivida_?utm_source=qr&amp;igsh=c3d4OGlhZTlpZHdh" target="_blank" rel="noopener">Instagram</a>
         </p>
-        <p>Contact: <a href="mailto:255920010010@umko.ac.id">255920010010@umko.ac.id</a></p>
+        <p>Contact: <a href="mailto:25592010010@umko.ac.id">25592010010@umko.ac.id</a></p>
     </footer>
 </body>
 </html>
