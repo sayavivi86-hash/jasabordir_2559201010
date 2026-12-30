@@ -173,3 +173,213 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if ($totalTrans <= 0) {
                 throw new RuntimeException("Pesanan ini belum memiliki detail layanan / total transaksi.");
             }
+            
+            $sudahBayar = (float)($totalBayarPerPesanan[$pid] ?? 0.0);
+            if ($edit && $hasJumlahBayarCol) {
+                $stmtOld = $koneksi->prepare("SELECT jumlah_bayar FROM tbl_pembayaran_010 WHERE id_pembayaran = ?");
+                $stmtOld->bind_param("s", $id);
+                $stmtOld->execute();
+                $oldRow = $stmtOld->get_result()->fetch_assoc();
+                $stmtOld->close();
+                if ($oldRow) {
+                    $sudahBayar = max(0.0, $sudahBayar - (float)$oldRow['jumlah_bayar']);
+                }
+            }
+
+            $sisaTagihan = max(0.0, $totalTrans - $sudahBayar);
+
+            if ($j === 'Pelunasan' && abs($nominal - $sisaTagihan) > 0.01) {
+                throw new RuntimeException("Pelunasan harus sama dengan sisa tagihan (" . rp($sisaTagihan) . ").");
+            }
+
+            $tanggalSql = $dt->format('Y-m-d H:i:s');
+
+            if ($aksi === 'create') {
+                $cek = $koneksi->prepare("SELECT id_pembayaran FROM tbl_pembayaran_010 WHERE id_pembayaran = ?");
+                $cek->bind_param("s", $id);
+                $cek->execute();
+                $cek->store_result();
+                if ($cek->num_rows > 0) {
+                    $cek->close();
+                    throw new RuntimeException("ID pembayaran sudah terdaftar!");
+                }
+                $cek->close();
+
+                if ($hasJumlahBayarCol) {
+                    $stmt = $koneksi->prepare(
+                        "INSERT INTO tbl_pembayaran_010
+                            (id_pembayaran, id_pesanan, tanggal_bayar, metode_bayar, jumlah_bayar)
+                         VALUES (?, ?, ?, ?, ?)"
+                    );
+                    $stmt->bind_param("ssssd", $id, $pid, $tanggalSql, $m, $nominal);
+                } else {
+                    $stmt = $koneksi->prepare(
+                        "INSERT INTO tbl_pembayaran_010
+                            (id_pembayaran, id_pesanan, tanggal_bayar, metode_bayar)
+                         VALUES (?, ?, ?, ?)"
+                    );
+                    $stmt->bind_param("ssss", $id, $pid, $tanggalSql, $m);
+                }
+                $stmt->execute();
+                $stmt->close();
+                header("Location: pembayaran.php?success=1");
+                exit();
+            } else {
+                if ($hasJumlahBayarCol) {
+                    $stmt = $koneksi->prepare(
+                        "UPDATE tbl_pembayaran_010
+                         SET id_pesanan = ?, tanggal_bayar = ?, metode_bayar = ?, jumlah_bayar = ?
+                         WHERE id_pembayaran = ?"
+                    );
+                    $stmt->bind_param("sssds", $pid, $tanggalSql, $m, $nominal, $id);
+                } else {
+                    $stmt = $koneksi->prepare(
+                        "UPDATE tbl_pembayaran_010
+                         SET id_pesanan = ?, tanggal_bayar = ?, metode_bayar = ?
+                         WHERE id_pembayaran = ?"
+                    );
+                    $stmt->bind_param("ssss", $pid, $tanggalSql, $m, $id);
+                }
+                $stmt->execute();
+                $stmt->close();
+                header("Location: pembayaran.php?success=2");
+                exit();
+            }
+        } else {
+            $stmt = $koneksi->prepare("DELETE FROM tbl_pembayaran_010 WHERE id_pembayaran = ?");
+            $stmt->bind_param("s", $id);
+            $stmt->execute();
+            $stmt->close();
+            header("Location: pembayaran.php?success=3");
+            exit();
+        }
+    } catch (Throwable $e) {
+        if ($e instanceof mysqli_sql_exception) {
+            if ($e->getCode() == 1451) {
+                $message = "Data tidak dapat dihapus karena digunakan pada tabel lain.";
+            } elseif ($e->getCode() == 1452) {
+                $message = "ID pesanan tidak valid atau belum terdaftar.";
+            } elseif ($e->getCode() == 1062) {
+                $message = "ID pembayaran sudah terdaftar!";
+            } else {
+                error_log($e->getMessage());
+                $message = "Operasi database gagal. Periksa koneksi dan struktur tabel.";
+            }
+        } else {
+            $message = $e->getMessage();
+        }
+    }
+}
+
+if (isset($_GET['edit']) && $_SERVER['REQUEST_METHOD'] !== 'POST') {
+    $editId = trim((string)$_GET['edit']);
+    $stmt = $koneksi->prepare("SELECT $selByr FROM tbl_pembayaran_010 WHERE id_pembayaran = ?");
+    $stmt->bind_param("s", $editId);
+    $stmt->execute();
+    $data = $stmt->get_result()->fetch_assoc();
+    $stmt->close();
+
+    if ($data) {
+        $input = array_merge($input, $data);
+        $input['tanggal_bayar'] = date('Y-m-d\TH:i', strtotime($data['tanggal_bayar']));
+        if (!$hasJumlahBayarCol) {
+            $pid = (string)$data['id_pesanan'];
+            $input['jumlah_bayar'] = (string)($ringkasanPesanan[$pid]['total_transaksi'] ?? 0);
+        }
+        $edit = true;
+    } else {
+        $message = "Data pembayaran tidak ditemukan!";
+    }
+}
+
+$pesan_sukses = [
+    '1' => 'Data pembayaran berhasil ditambahkan!',
+    '2' => 'Data pembayaran berhasil diperbarui!',
+    '3' => 'Data pembayaran berhasil dihapus!'
+];
+$success = $_GET['success'] ?? '';
+?>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Pembayaran - Jasa Bordir</title>
+    <link rel="stylesheet" href="css/style_theme-<?= aman($theme); ?>.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Valri_Jasa_Bordir</h1>
+        <nav>
+            <ul>
+                <li><a href="index.php">Home</a></li>
+                <li><a href="pelanggan.php">Data Pelanggan</a></li>
+                <li><a href="kategori.php">Data Kategori</a></li>
+                <li><a href="layanan.php">Data Layanan</a></li>
+                <li><a href="pesanan.php">Data Pesanan</a></li>
+                <li><a href="detail_pesanan.php">Data Detail Pesanan</a></li>
+                <li><a href="pembayaran.php" class="active">Data Pembayaran</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="sidebar">
+        <h2>🐾 Jasa Bordir</h2>
+        <a href="index.php">🏠 Dashboard</a>
+        <a href="pelanggan.php">👤 Data Pelanggan</a>
+        <a href="kategori.php">📋 Data Kategori</a>
+        <a href="layanan.php">🤝 Data Layanan</a>
+        <a href="pesanan.php">✂️ Data Pesanan</a>
+        <a href="detail_pesanan.php">📝 Data Detail Pesanan</a>
+        <a href="pembayaran.php" class="active">💳 Data Pembayaran</a>
+    </div>
+
+    <div class="container">
+        <h2>💳 Data Pembayaran</h2>
+
+        <?php if ($message !== ''): ?>
+            <div class="alert error"><?= aman($message); ?></div>
+        <?php endif; ?>
+
+        <?php if (isset($pesan_sukses[$success])): ?>
+            <div class="alert success"><?= aman($pesan_sukses[$success]); ?></div>
+        <?php endif; ?>
+
+        <div class="info-box">
+            <h4>📌 Ketentuan Transaksi & Pembayaran (Jasa Bordir)</h4>
+            <ul>
+                <li>Jumlah setiap layanan harus lebih dari 0; <strong>Subtotal = jumlah × tarif</strong>.</li>
+                <li><strong>Total transaksi</strong> = jumlah seluruh subtotal pada pesanan; <strong>Total pembayaran</strong> = jumlah seluruh pembayaran; <strong>Sisa tagihan</strong> = total transaksi − total pembayaran.</li>
+                <li>Atribut hasil perhitungan tidak disimpan permanen di tabel agar data tetap konsisten.</li>
+                <li>Metode pembayaran yang didukung: <strong>Tunai</strong>, <strong>Transfer</strong>, dan <strong>QRIS</strong> (langsung/pelunasan maupun bertahap/DP).</li>
+            </ul>
+        </div>
+
+        <form method="POST" action="pembayaran.php">
+            <h3><?= $edit ? "✏️ Edit Data Pembayaran" : "➕ Tambah Data Pembayaran"; ?></h3>
+
+            <input type="hidden" name="csrf_token" value="<?= aman($_SESSION['csrf_token']); ?>">
+            <input type="hidden" name="aksi" value="<?= $edit ? 'update' : 'create'; ?>">
+
+            <label for="id_pembayaran">ID Pembayaran:</label>
+            <input type="text" id="id_pembayaran" name="id_pembayaran" maxlength="4" placeholder="Contoh: B003"
+                   value="<?= aman($input['id_pembayaran']); ?>" <?= $edit ? 'readonly' : ''; ?> required>
+
+            <label for="id_pesanan">ID Pesanan:</label>
+            <select id="id_pesanan" name="id_pesanan" required>
+                <option value="">-- Pilih Pesanan --</option>
+                <?php foreach ($ringkasanPesanan as $pid => $p):
+                    $totalTrans = (float)$p['total_transaksi'];
+                    $sudahBayar = (float)($totalBayarPerPesanan[$pid] ?? 0.0);
+                    $sisa = max(0.0, $totalTrans - $sudahBayar);
+                ?>
+                    <option value="<?= aman($pid); ?>"
+                            data-total="<?= aman($totalTrans); ?>"
+                            data-bayar="<?= aman($sudahBayar); ?>"
+                            data-sisa="<?= aman($sisa); ?>"
+                        <?= ($input['id_pesanan'] === $pid) ? 'selected' : ''; ?>>
+                        <?= aman($pid . ' - ' . $p['nama_pelanggan'] . ' (' . $p['tanggal_pesanan'] . ')'); ?>
+                    </option>
+                <?php endforeach; ?>
+            </select>
