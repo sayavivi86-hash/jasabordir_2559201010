@@ -185,6 +185,7 @@ $val_nama   = $edit_kategori['nama_kategori'] ?? ($_POST['nama_kategori'] ?? '')
         <nav>
             <ul>
                 <li><a href="index.php">Home</a></li>
+                <li><a href="pelanggan.php">Data Pelanggan</a></li>
                 <li><a href="kategori.php">Data Kategori</a></li>
                 <li><a href="layanan.php">Data Layanan</a></li>
                 <li><a href="pesanan.php">Data Pesanan</a></li>
