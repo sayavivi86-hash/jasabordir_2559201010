@@ -67,7 +67,7 @@
                 <li>
                     <figure class="foto-card">
                         <span class="caption1">Seragam</span>
-                        <img src="aset/kucing.jpg" alt="Kucing">
+                        <img src="aset/baju.jpeg" alt="Logo">
                         <figcaption>
                             <h4>Bordir Logo Profesional Seragam Kerja</h4>
                             <p>Detail bordir logo "CV. BERSAMA" dengan benang emas dan biru yang rapat pada bahan lacoste.</p>
@@ -77,7 +77,7 @@
                 <li>
                     <figure class="foto-card">
                         <span class="caption1">Produk Kreatif</span>
-                        <img src="aset/anjing.jpg" alt="Anjing">
+                        <img src="aset/lengan.jpeg" alt="Inisial">
                         <figcaption>
                             <h4>Bordir Inisial Monogram Elegan pada Kemeja</h4>
                             <p>Bordir inisial "AR" menggunakan teknik kaligrafi Latin di manset lengan kemeja putih.</p>
@@ -87,7 +87,7 @@
                 <li>
                     <figure class="foto-card">
                         <span class="caption1">Produk Kreatif</span>
-                        <img src="aset/kelinci.jpg" alt="Kelinci">
+                        <img src="aset/tpi.jpeg" alt="Topi">
                         <figcaption>
                             <h4>Bordir Logo Komunitas pada Topi Baseball</h4>
                             <p>Bordir timbul (3D) logo "GARUDA FC" dengan warna merah-putih yang solid di topi hitam.</p>
@@ -97,7 +97,7 @@
                 <li>
                     <figure class="foto-card">
                         <span class="caption1">Atribut</span>
-                        <img src="aset/hamster.jpg" alt="Hamster">
+                        <img src="aset/logo.jpg" alt="Logo Osis">
                         <figcaption>
                             <h4>Bordir Lambang Garuda untuk OSIS</h4>
                             <p>Bordir lambang Garuda Pancasila dengan akurasi warna dan detail tinggi, siap dijahit pada saku seragam.</p>
@@ -107,7 +107,7 @@
                 <li>
                     <figure class="foto-card">
                         <span class="caption1">Atribut</span>
-                        <img src="aset/burung.jpg" alt="Burung">
+                        <img src="aset/nama.jpeg" alt="Nama">
                         <figcaption>
                             <h4>Bordir Nama Siswa</h4>
                             <p>Kumpulan patch bordir nama ("RENO KURNIAWAN", dsb.) dan nama sekolah dengan latar kain standar seragam.</p>
@@ -117,7 +117,7 @@
                 <li>
                     <figure class="foto-card">
                         <span class="caption1">Produk Kreatif</span>
-                        <img src="aset/kucing1.jpg" alt="Kucing">
+                        <img src="aset/ganci.jpeg" alt="Gantungan Kunci">
                         <figcaption>
                             <h4>Bordir Gantungan Kunci</h4>
                             <p>Gantungan kunci bentuk kustom (motel key) dengan bordir nama "LUCKY STRIKE" yang rapi di kedua sisi.</p>
