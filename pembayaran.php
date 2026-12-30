@@ -40,3 +40,45 @@ function daftarKolom($db, $namaTabel) {
     $s->close();
     return $kolom;
 }
+
+if (empty($_SESSION['csrf_token'])) {
+    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+}
+
+$kolByr = daftarKolom($koneksi, 'tbl_pembayaran_010');
+$hasJumlahBayarCol = in_array('jumlah_bayar', $kolByr, true);
+
+$kolPlg = daftarKolom($koneksi, 'tbl_pelanggan_010');
+$colPlgNama = in_array('nama_pelanggan', $kolPlg, true) ? 'nama_pelanggan' : null;
+
+$metode = ['Tunai', 'Transfer', 'QRIS'];
+$jenis  = ['DP / Bertahap', 'Pelunasan'];
+
+$message = "";
+$edit = false;
+$input = [
+    'id_pembayaran'    => '',
+    'id_pesanan'       => '',
+    'tanggal_bayar'    => date('Y-m-d\TH:i'),
+    'metode_bayar'     => 'Tunai',
+    'jenis_pembayaran' => 'Pelunasan',
+    'jumlah_bayar'     => ''
+];
+
+$pelangganMap = [];
+if ($colPlgNama) {
+    $rPlg = $koneksi->query("SELECT id_pelanggan, `$colPlgNama` AS nama FROM tbl_pelanggan_010");
+    while ($p = $rPlg->fetch_assoc()) {
+        $pelangganMap[(string)$p['id_pelanggan']] = (string)$p['nama'];
+    }
+}
+
+$totalTransaksiPerPesanan = [];
+$rDet = $koneksi->query(
+    "SELECT id_pesanan, COALESCE(SUM(jumlah * tarif), 0) AS total_transaksi
+     FROM tbl_detail_pesanan_010
+     GROUP BY id_pesanan"
+);
+while ($d = $rDet->fetch_assoc()) {
+    $totalTransaksiPerPesanan[(string)$d['id_pesanan']] = (float)$d['total_transaksi'];
+}
