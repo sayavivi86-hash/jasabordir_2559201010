@@ -194,7 +194,7 @@ $val_hp     = $edit_pelanggan['no_hp']        ?? ($_POST['no_hp'] ?? '');
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Data pelanggan - Petshop</title>
+    <title>Data pelanggan - Jasa Bordir</title>
     <link rel="stylesheet"
         href="css/style_theme-<?= aman($theme); ?>.css">
     <link rel="stylesheet" href="style.css">
