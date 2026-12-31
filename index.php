@@ -51,7 +51,7 @@
             <h2>Profile</h2>
             <div class="profile-container">
                 <h3>Visi</h3>
-                <p style="text-align: justify" text-indent: 30px;>&emsp;Menjadi penyedia jasa bordir yang kreatif, rapi, dan terpercaya.</p>
+                <p style="text-align: justify" text-indent: 30px;>Menjadi penyedia jasa bordir yang kreatif, rapi, dan terpercaya.</p>
                 <h3>Misi</h3>
                 <ul>
                     <li>Menghasilkan bordiran yang rapi sesuai desain pelanggan.</li>

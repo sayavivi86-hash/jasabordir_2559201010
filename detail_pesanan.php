@@ -266,7 +266,7 @@ $val_tarif      = $edit_detail['tarif']             ?? ($_POST['tarif'] ?? '');
     </header>
 
     <div class="sidebar">
-        <h2>🐾 Jasa Bordir</h2>
+        <h2>🧵 Jasa Bordir</h2>
         <a href="index.php">🏠 Dashboard</a>
         <a href="pelanggan.php">👤 Data Pelanggan</a>
         <a href="kategori.php">📋 Data Kategori</a>

@@ -245,7 +245,7 @@ $val_tgl_seles = $edit_pesanan['tanggal_selesai'] ?? ($_POST['tanggal_selesai'] 
     </header>
 
     <div class="sidebar">
-        <h2>🐾 Jasa Bordir</h2>
+        <h2>🧵 Jasa Bordir</h2>
         <a href="index.php">🏠 Dashboard</a>
         <a href="pelanggan.php">👤 Data Pelanggan</a>
         <a href="kategori.php">📋 Data Kategori</a>

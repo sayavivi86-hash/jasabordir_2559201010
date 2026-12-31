@@ -55,18 +55,14 @@ body {
   color: var(--text);
   line-height: 1.6;
 }
-h1,
-h2,
-h3,
-h4 {
+h1, h2, h3, h4 {
   color: var(--text-strong);
   line-height: 1.25;
 }
 a {
   transition: color 0.15s ease, background-color 0.15s ease;
 }
-img,
-video {
+img, video {
   max-width: 100%;
 }
 :focus-visible {
@@ -74,7 +70,7 @@ video {
   outline-offset: 2px;
 }
 
-/*   HEADER & NAV   */
+/* HEADER & NAV */
 header {
   position: sticky;
   top: 0;
@@ -109,11 +105,13 @@ nav a {
   font-weight: 400;
 }
 nav a:hover,
-nav a:focus-visible {
-  color: var(--accent);
+nav a:focus-visible,
+nav a.active {
+  color: var(--text-strong);
+  font-weight: 500;
 }
 
-/*   HALAMAN HOME   */
+/* HALAMAN HOME */
 main {
   max-width: 1100px;
   margin: auto;
@@ -167,11 +165,8 @@ section h2 {
   padding: 60px 20px;
   border-bottom: 1px solid var(--border);
 }
-
 .profile-container {
-  max-width: 100%; 
   width: 100%;
-  margin: 0;
   text-align: center;
 }
 .profile-photo {
@@ -189,11 +184,11 @@ section h2 {
   color: var(--text-strong);
 }
 #profile p {
-  max-width: 100%;
   margin: 0 0 16px;
   text-align: justify;
   color: var(--text);
 }
+
 #galery ul,
 #video ul {
   display: grid;
@@ -246,7 +241,7 @@ section h2 {
   font-size: 1rem;
 }
 
-/*   FOOTER   */
+/* FOOTER */
 footer {
   padding: 30px 20px;
   border-top: 1px solid var(--border);
@@ -268,7 +263,7 @@ footer a:hover {
   color: var(--accent);
 }
 
-/*   LAYOUT HALAMAN ADMIN   */
+/* LAYOUT HALAMAN ADMIN */
 body:has(.sidebar) {
   display: grid;
   grid-template-columns: 220px minmax(0, 1fr);
@@ -300,10 +295,10 @@ body:has(.sidebar) > footer {
 }
 .sidebar h2 {
   margin: 0 0 20px;
+  padding-left: 10px;
   font-size: 1rem;
   font-weight: 600;
   text-align: left;
-  padding-left: 10px;
   color: var(--text-strong);
 }
 .sidebar a {
@@ -313,7 +308,6 @@ body:has(.sidebar) > footer {
   border-radius: 6px;
   color: var(--text);
   font-size: 0.9rem;
-  font-weight: 400;
   text-decoration: none;
 }
 .sidebar a:hover {
@@ -351,7 +345,7 @@ body:has(.sidebar) > footer {
   font-size: 1.1rem;
 }
 
-/*   ALERT   */
+/* ALERT & INFO BOX */
 .container .alert {
   margin: 0 0 20px;
   padding: 10px 14px;
@@ -372,7 +366,28 @@ body:has(.sidebar) > footer {
   color: var(--danger-text);
 }
 
-/*   FORM   */
+.container .info-box {
+  margin: 0 0 20px;
+  padding: 14px 18px;
+  border: 1px solid var(--info-border);
+  border-radius: var(--radius);
+  background: var(--info-bg);
+  color: var(--info-text);
+  font-size: 0.88rem;
+}
+.container .info-box h4 {
+  margin: 0 0 8px;
+  font-size: 0.95rem;
+}
+.container .info-box ul {
+  margin: 0;
+  padding-left: 18px;
+}
+.container .info-box li {
+  margin-bottom: 4px;
+}
+
+/* FORM */
 .container > form {
   margin: 0 0 24px;
   padding: 20px;
@@ -392,7 +407,14 @@ body:has(.sidebar) > footer {
   font-size: 0.85rem;
   color: var(--text);
 }
-.container > form :is(input[type="text"], input[type="number"], textarea, select) {
+.container > form :is(
+  input[type="text"],
+  input[type="number"],
+  input[type="date"],
+  input[type="datetime-local"],
+  textarea,
+  select
+) {
   display: block;
   width: 100%;
   padding: 8px 12px;
@@ -418,14 +440,14 @@ body:has(.sidebar) > footer {
   border-color: var(--primary);
   box-shadow: 0 0 0 2px rgba(51, 65, 85, 0.1);
 }
-.container > form input[readonly] {
+.container > form :is(input[readonly], select[disabled]) {
   background: var(--bg-deep);
   border-color: var(--border);
   color: var(--muted);
   cursor: not-allowed;
 }
 
-/*   TOMBOL   */
+/* TOMBOL */
 .container button,
 .container .btn-cancel,
 .container .btn-back,
@@ -441,7 +463,7 @@ body:has(.sidebar) > footer {
   font-weight: 500;
   text-decoration: none;
   cursor: pointer;
-  transition: background-color 0.15s ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 .container > form button {
   margin-top: 16px;
@@ -452,22 +474,19 @@ body:has(.sidebar) > footer {
 .container > form button:hover {
   background: var(--accent-hover);
 }
-.container .btn-cancel {
-  margin: 16px 0 0 6px;
+.container .btn-cancel,
+.container .btn-back {
   background: var(--surface);
   color: var(--text);
   border-color: var(--border-input);
 }
-.container .btn-cancel:hover {
-  background: var(--surface-raised);
+.container .btn-cancel {
+  margin: 16px 0 0 6px;
 }
 .container .btn-back {
   margin-top: 16px;
-  background: var(--surface);
-  color: var(--text);
-  border-color: var(--border-input);
 }
-.container .btn-back:hover {
+.container :is(.btn-cancel, .btn-back):hover {
   background: var(--surface-raised);
 }
 .container .btn-edit {
@@ -476,7 +495,9 @@ body:has(.sidebar) > footer {
   border-color: var(--border-input);
 }
 .container .btn-edit:hover {
-  background: var(--surface-raised);
+  background: var(--accent-soft);
+  border-color: var(--primary);
+  color: var(--primary-hover);
 }
 .container .btn-delete {
   background: var(--danger-bg);
@@ -487,7 +508,7 @@ body:has(.sidebar) > footer {
   filter: brightness(0.95);
 }
 
-/*   TABEL   */
+/* TABEL */
 .container > table {
   width: 100%;
   margin-top: 12px;
@@ -534,7 +555,28 @@ body:has(.sidebar) > footer {
   line-height: 1.2;
 }
 
-/*   RESPONSIVE   */
+/* Perataan opsional per halaman (aktifkan lewat class di <table>) */
+.container > table.table-detail-pesanan :is(th:nth-child(5), td:nth-child(5)) {
+  text-align: center;
+}
+.container > table.table-detail-pesanan :is(th:nth-child(6), td:nth-child(6), th:nth-child(7), td:nth-child(7)) {
+  text-align: right;
+}
+.container > table.table-pembayaran :is(
+  th:nth-child(6), td:nth-child(6),
+  th:nth-child(7), td:nth-child(7),
+  th:nth-child(8), td:nth-child(8),
+  th:nth-child(9), td:nth-child(9)
+) {
+  text-align: right;
+  white-space: nowrap;
+}
+.container > table.table-pembayaran :is(th:nth-child(10), td:nth-child(10)) {
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* RESPONSIVE */
 @media (max-width: 992px) {
   header {
     flex-direction: column;
@@ -614,94 +656,4 @@ body:has(.sidebar) > footer {
   html {
     scroll-behavior: auto;
   }
-}
-
-/*   HALAMAN DETAIL LAYANAN   */
-.container select {
-  display: block;
-  width: 100%;
-  padding: 8px 12px;
-  border: 1px solid var(--border-input);
-  border-radius: 6px;
-  background: var(--input-bg);
-  color: var(--text-strong);
-  font: inherit;
-  font-size: 0.9rem;
-  cursor: pointer;
-}
-
-.container select:focus {
-  outline: none;
-  border-color: var(--primary);
-  box-shadow: 0 0 0 2px rgba(51, 65, 85, 0.1);
-}
-
-.container > table th:nth-child(4),
-.container > table td:nth-child(4) {
-  text-align: center;
-}
-
-.container > table th:nth-child(5),
-.container > table th:nth-child(6),
-.container > table td:nth-child(5),
-.container > table td:nth-child(6) {
-  text-align: right;
-}
-
-/*   PENYESUAIAN HALAMAN PENITIPAN   */
-.container > table th:nth-child(5),
-.container > table th:nth-child(6),
-.container > table td:nth-child(5),
-.container > table td:nth-child(6) {
-  text-align: center;
-  white-space: nowrap;
-}
-
-/*   PENYESUAIAN HALAMAN HEWAN   */
-.container > table th:nth-child(1),
-.container > table td:nth-child(1),
-.container > table th:nth-child(2),
-.container > table td:nth-child(2),
-.container > table th:nth-child(7),
-.container > table td:nth-child(7) {
-  text-align: center;
-  white-space: nowrap;
-}
-
-
-.container > table th:nth-child(1),
-.container > table td:nth-child(1),
-.container > table th:nth-child(2),
-.container > table td:nth-child(2),
-.container > table th:nth-child(6),
-.container > table td:nth-child(6),
-.container > table th:nth-child(7),
-.container > table td:nth-child(7) {
-  text-align: center;
-  white-space: nowrap;
-}
-
-.container > form input[type="text"],
-.container > form input[type="number"],
-.container > form select,
-.container > form textarea {
-  width: 100%;
-  padding: 8px 12px;
-  border: 1px solid var(--border-input);
-  border-radius: 6px;
-  background: var(--input-bg);
-  color: var(--text-strong);
-  font: inherit;
-  font-size: 0.9rem;
-}
-
-.container > table td .btn-edit,
-.container > table td .btn-delete {
-  transition: all 0.15s ease;
-}
-
-.container > table td .btn-edit:hover {
-  background: var(--accent-soft);
-  border-color: var(--primary);
-  color: var(--primary-hover);
 }

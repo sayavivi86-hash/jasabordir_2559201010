@@ -216,7 +216,7 @@ $val_hp     = $edit_pelanggan['no_hp']        ?? ($_POST['no_hp'] ?? '');
     </header>
 
     <div class="sidebar">
-        <h2>🐾 Jasa Bordir</h2>
+        <h2>🧵 Jasa Bordir</h2>
         <a href="index.php">🏠 Dashboard</a>
         <a href="pelanggan.php" class="active">👤 Data pelanggan</a>
         <a href="kategori.php">📋 Data Kategori</a>
