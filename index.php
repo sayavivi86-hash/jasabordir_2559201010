@@ -28,15 +28,15 @@
         <section id="home">
             <div class="home-content">
                 <div class="home-text">
+                    <div class="home-image">
+                    <img src="aset/valri.png" alt="Logo Valri Jasa Bordir"
+                    style="width: 180px; height: 180px; max-width: 180px; object-fit: contain; display: block; margin: 0 auto 18px;">
+                </div>
                     <h4>Valri Jasa Bordir</h4>
                     <h2>Wujudkan Identitasmu dalam Setiap Jahitan</h2>
                     <p>Kami menyediakan jasa bordir untuk sekolah, perguruan tinggi, organisasi, perusahaan, dan masyarakat umum. Pesan beberapa layanan dalam satu transaksi, dengan desain sesuai kebutuhan Anda.</p>
                     <a href="#profile" class="btn">Lihat Profile</a>
                     <a href="#galery" class="btn">Lihat Galeri</a>
-                </div>
-
-                <div class="home-image">
-                    <img src="aset/logo.jpg" alt="Logo Petshop Valri">
                 </div>
             </div>
         </section>
@@ -47,16 +47,16 @@
             <p style="text-align: justify;">&emsp;Biaya dihitung dari jumlah bordir dikalikan tarif satuan. Pembayaran dapat dilakukan secara tunai, transfer, atau QRIS, baik langsung maupun bertahap.</p>
         </section>
 
-        <section id="profile">
+       <section id="profile">
             <h2>Profile</h2>
-            <div class="profile-container">
-                <h3>Visi</h3>
-                <p style="text-align: justify" text-indent: 30px;>Menjadi penyedia jasa bordir yang kreatif, rapi, dan terpercaya.</p>
-                <h3>Misi</h3>
-                <ul>
-                    <li>Menghasilkan bordiran yang rapi sesuai desain pelanggan.</li>
-                    <li>Memberikan pelayanan yang ramah dan tepat waktu.</li>
-                    <li>Menyediakan tarif yang jelas dan pilihan pembayaran yang mudah.</li>
+            <div class="profile-container" style="max-width: 820px; margin: 0 auto;">
+                <h3 style="text-align: center;">Visi</h3>
+                <p style="text-align: center; margin: 0 0 20px;">Menjadi penyedia jasa bordir yang kreatif, rapi, dan terpercaya.</p>
+                <h3 style="text-align: center;">Misi</h3>
+                <ul style="width: fit-content; max-width: 100%; margin: 0 auto; padding-left: 20px; text-align: justify; list-style-position: outside;">
+                    <li style="margin-bottom: 6px;">Menghasilkan bordiran yang rapi sesuai desain pelanggan.</li>
+                    <li style="margin-bottom: 6px;">Memberikan pelayanan yang ramah dan tepat waktu.</li>
+                    <li style="margin-bottom: 6px;">Menyediakan tarif yang jelas dan pilihan pembayaran yang mudah.</li>
                 </ul>
             </div>
         </section>
@@ -87,7 +87,7 @@
                 <li>
                     <figure class="foto-card">
                         <span class="caption1">Produk Kreatif</span>
-                        <img src="aset/tpi.jpeg" alt="Topi">
+                        <img src="aset/topi.jpeg" alt="Topi">
                         <figcaption>
                             <h4>Bordir Logo Komunitas pada Topi Baseball</h4>
                             <p>Bordir timbul (3D) logo "GARUDA FC" dengan warna merah-putih yang solid di topi hitam.</p>
@@ -97,7 +97,7 @@
                 <li>
                     <figure class="foto-card">
                         <span class="caption1">Atribut</span>
-                        <img src="aset/logo.jpg" alt="Logo Osis">
+                        <img src="aset/logo.jpeg" alt="Logo Osis">
                         <figcaption>
                             <h4>Bordir Lambang Garuda untuk OSIS</h4>
                             <p>Bordir lambang Garuda Pancasila dengan akurasi warna dan detail tinggi, siap dijahit pada saku seragam.</p>

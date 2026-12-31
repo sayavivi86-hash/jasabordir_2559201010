@@ -1,40 +1,36 @@
 :root {
-  --bg: #fafafa;
-  --bg-deep: #f4f4f5;
-  --bar-bg: #ffffff;
-  --sidebar-bg: #ffffff;
-  --surface: #ffffff;
-  --surface-raised: #f9f9fb;
+  --bg: #e7efe9;
+  --bg-deep: #d5e3d9;
+  --bar-bg: #0b3625;
+  --sidebar-bg: #092c1e;
+  --surface: #f7fbf8;
+  --surface-raised: #ebf3ed;
   --input-bg: #ffffff;
 
-  --primary: #334155;
-  --primary-hover: #1e293b;
-  --accent: #0f172a;
-  --accent-hover: #1e293b;
-  --accent-soft: #e2e8f0;
+  --primary: #0f442f;
+  --primary-hover: #082b1d;
+  --accent: #093222;
+  --accent-hover: #052116;
+  --accent-soft: #17523a;
   --on-accent: #ffffff;
 
-  /* Teks */
-  --text: #334155;
-  --text-strong: #0f172a;
-  --muted: #64748b;
+  --text: #153326;
+  --text-strong: #062116;
+  --muted: #466858;
 
-  /* Garis */
-  --border: #e2e8f0;
-  --border-input: #cbd5e1;
+  --border: #9abca7;
+  --border-input: #7da18b;
 
-  /* Tabel */
-  --table-head: #1e293b;
-  --table-even: #f8fafc;
-  --table-hover: #f1f5f9;
+  --table-head: #093222;
+  --table-even: #eef6f0;
+  --table-hover: #dcece2;
 
-  /* Notifikasi */
-  --info-bg: #f8fafc;
-  --info-border: #cbd5e1;
-  --info-text: #334155;
-  --success-bg: #f0fdf4;
-  --success-border: #bbf7d0;
-  --success-text: #166534;
+  --info-bg: #e3f0e7;
+  --info-border: #8cb59c;
+  --info-text: #093222;
+  --success-bg: #dff4e7;
+  --success-border: #6cb88c;
+  --success-text: #0a4424;
   --danger-bg: #fef2f2;
   --danger-border: #fecaca;
   --danger-text: #991b1b;
@@ -66,11 +62,10 @@ img, video {
   max-width: 100%;
 }
 :focus-visible {
-  outline: 2px solid var(--primary);
+  outline: 2px solid #34d399;
   outline-offset: 2px;
 }
 
-/* HEADER & NAV */
 header {
   position: sticky;
   top: 0;
@@ -80,14 +75,16 @@ header {
   align-items: center;
   gap: 20px;
   padding: 1rem 2rem;
-  background: var(--bar-bg);
-  border-bottom: 1px solid var(--border);
+  background: linear-gradient(135deg, #062418 0%, #0d422d 100%);
+  border-bottom: 2px solid #041910;
+  color: #ffffff;
 }
+
 header h1 {
   margin: 0;
-  color: var(--text-strong);
+  color: #ffffff;
   font-size: 1.25rem;
-  font-weight: 600;
+  font-weight: 700;
 }
 nav ul {
   display: flex;
@@ -99,7 +96,7 @@ nav ul {
   list-style: none;
 }
 nav a {
-  color: var(--text);
+  color: #d6ece0;
   text-decoration: none;
   font-size: 0.95rem;
   font-weight: 400;
@@ -107,11 +104,12 @@ nav a {
 nav a:hover,
 nav a:focus-visible,
 nav a.active {
-  color: var(--text-strong);
-  font-weight: 500;
+  color: #ffffff;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 6px;
 }
 
-/* HALAMAN HOME */
 main {
   max-width: 1100px;
   margin: auto;
@@ -177,7 +175,7 @@ section h2 {
   height: 160px;
   object-fit: cover;
   border-radius: 50%;
-  border: 1px solid var(--border);
+  border: 3px solid var(--accent);
 }
 #profile h3 {
   margin: 16px 0;
@@ -212,7 +210,7 @@ section h2 {
   transition: border-color 0.15s ease;
 }
 .foto-card:hover {
-  border-color: var(--border-input);
+  border-color: var(--accent);
 }
 .foto-card img {
   display: block;
@@ -226,7 +224,7 @@ section h2 {
   left: 12px;
   padding: 4px 10px;
   border-radius: 4px;
-  background: rgba(15, 23, 42, 0.75);
+  background: rgba(9, 50, 34, 0.9);
   backdrop-filter: blur(4px);
   color: #fff;
   font-size: 11px;
@@ -241,12 +239,11 @@ section h2 {
   font-size: 1rem;
 }
 
-/* FOOTER */
 footer {
   padding: 30px 20px;
-  border-top: 1px solid var(--border);
-  background: var(--bar-bg);
-  color: var(--muted);
+  border-top: 2px solid #041910;
+  background: #082b1d;
+  color: #c7dfd2;
   text-align: center;
   font-size: 0.9rem;
 }
@@ -255,18 +252,17 @@ footer p {
 }
 footer a {
   margin: 0 8px;
-  color: var(--text);
-  font-weight: 400;
+  color: #ffffff;
+  font-weight: 500;
   text-decoration: none;
 }
 footer a:hover {
-  color: var(--accent);
+  text-decoration: underline;
 }
 
-/* LAYOUT HALAMAN ADMIN */
 body:has(.sidebar) {
   display: grid;
-  grid-template-columns: 220px minmax(0, 1fr);
+  grid-template-columns: 225px minmax(0, 1fr);
   grid-template-rows: auto 1fr auto;
   min-height: 100vh;
 }
@@ -289,36 +285,36 @@ body:has(.sidebar) > footer {
   height: 100vh;
   padding: 24px 16px;
   overflow-y: auto;
-  background: var(--sidebar-bg);
-  border-right: 1px solid var(--border);
-  color: var(--text-strong);
+  background: linear-gradient(180deg, #093222 0%, #051f14 100%);
+  border-right: 1px solid #041910;
+  color: #ffffff;
 }
 .sidebar h2 {
   margin: 0 0 20px;
   padding-left: 10px;
   font-size: 1rem;
-  font-weight: 600;
+  font-weight: 700;
   text-align: left;
-  color: var(--text-strong);
+  color: #ffffff;
 }
 .sidebar a {
   display: block;
   margin: 4px 0;
-  padding: 8px 10px;
+  padding: 8px 12px;
   border-radius: 6px;
-  color: var(--text);
+  color: #d6ece0;
   font-size: 0.9rem;
   text-decoration: none;
 }
 .sidebar a:hover {
-  background: var(--surface-raised);
-  color: var(--text-strong);
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
 }
 .sidebar a.active {
-  background: var(--surface-raised);
-  color: var(--text-strong);
-  font-weight: 500;
-  border-left: 2px solid var(--accent);
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  font-weight: 600;
+  border-left: 3px solid #74d3a3;
   border-radius: 0 6px 6px 0;
 }
 
@@ -336,7 +332,9 @@ body:has(.sidebar) > footer {
 }
 .container > h2 {
   margin: 0 0 20px;
-  color: var(--text-strong);
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--accent);
+  color: var(--accent);
   font-size: 1.4rem;
 }
 .container > h3 {
@@ -345,7 +343,6 @@ body:has(.sidebar) > footer {
   font-size: 1.1rem;
 }
 
-/* ALERT & INFO BOX */
 .container .alert {
   margin: 0 0 20px;
   padding: 10px 14px;
@@ -370,6 +367,7 @@ body:has(.sidebar) > footer {
   margin: 0 0 20px;
   padding: 14px 18px;
   border: 1px solid var(--info-border);
+  border-left: 5px solid var(--accent);
   border-radius: var(--radius);
   background: var(--info-bg);
   color: var(--info-text);
@@ -378,6 +376,7 @@ body:has(.sidebar) > footer {
 .container .info-box h4 {
   margin: 0 0 8px;
   font-size: 0.95rem;
+  color: var(--accent);
 }
 .container .info-box ul {
   margin: 0;
@@ -387,25 +386,25 @@ body:has(.sidebar) > footer {
   margin-bottom: 4px;
 }
 
-/* FORM */
 .container > form {
   margin: 0 0 24px;
   padding: 20px;
   border: 1px solid var(--border);
+  border-top: 3px solid var(--accent);
   border-radius: var(--radius);
   background: var(--surface-raised);
 }
 .container > form h3 {
   margin: 0 0 14px;
   font-size: 1rem;
-  color: var(--text-strong);
+  color: var(--accent);
 }
 .container > form label {
   display: block;
   margin: 12px 0 4px;
-  font-weight: 500;
+  font-weight: 600;
   font-size: 0.85rem;
-  color: var(--text);
+  color: var(--text-strong);
 }
 .container > form :is(
   input[type="text"],
@@ -437,8 +436,8 @@ body:has(.sidebar) > footer {
 }
 .container > form :is(input, textarea, select):focus {
   outline: none;
-  border-color: var(--primary);
-  box-shadow: 0 0 0 2px rgba(51, 65, 85, 0.1);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(9, 50, 34, 0.2);
 }
 .container > form :is(input[readonly], select[disabled]) {
   background: var(--bg-deep);
@@ -447,7 +446,6 @@ body:has(.sidebar) > footer {
   cursor: not-allowed;
 }
 
-/* TOMBOL */
 .container button,
 .container .btn-cancel,
 .container .btn-back,
@@ -477,7 +475,7 @@ body:has(.sidebar) > footer {
 .container .btn-cancel,
 .container .btn-back {
   background: var(--surface);
-  color: var(--text);
+  color: var(--accent);
   border-color: var(--border-input);
 }
 .container .btn-cancel {
@@ -487,17 +485,16 @@ body:has(.sidebar) > footer {
   margin-top: 16px;
 }
 .container :is(.btn-cancel, .btn-back):hover {
-  background: var(--surface-raised);
+  background: var(--bg-deep);
 }
 .container .btn-edit {
   background: var(--surface);
-  color: var(--text-strong);
-  border-color: var(--border-input);
+  color: var(--accent);
+  border-color: var(--accent);
 }
 .container .btn-edit:hover {
-  background: var(--accent-soft);
-  border-color: var(--primary);
-  color: var(--primary-hover);
+  background: var(--accent);
+  color: #ffffff;
 }
 .container .btn-delete {
   background: var(--danger-bg);
@@ -508,28 +505,31 @@ body:has(.sidebar) > footer {
   filter: brightness(0.95);
 }
 
-/* TABEL */
 .container > table {
   width: 100%;
   margin-top: 12px;
   border-collapse: collapse;
-  font-size: 0.9rem;
+  border: 1px solid #8fb39d;
+  border-radius: var(--radius);
+  overflow: hidden;
+  font-size: 0.92rem;
+  background: #ffffff;
 }
 .container > table th,
 .container > table td {
-  padding: 10px 12px;
+  padding: 10px 14px;
   border: 1px solid var(--border);
   text-align: left;
   vertical-align: middle;
 }
-.container > table th {
+.container > table thead th {
   background: var(--table-head);
-  color: #fff;
-  font-weight: 500;
+  color: #ffffff;
+  font-weight: 600;
   white-space: nowrap;
 }
 .container > table tbody tr {
-  background: var(--surface);
+  background: #ffffff;
 }
 .container > table tbody tr:nth-child(even) {
   background: var(--table-even);
@@ -541,7 +541,8 @@ body:has(.sidebar) > footer {
   white-space: nowrap;
 }
 .container > table td form {
-  display: inline;
+  display: inline-flex;
+  align-items: center;
   margin: 0;
   padding: 0;
   border: 0;
@@ -549,13 +550,13 @@ body:has(.sidebar) > footer {
 }
 .container > table td .btn-edit,
 .container > table td .btn-delete {
-  margin: 2px;
-  padding: 5px 10px;
+  margin: 0 3px;
+  padding: 5px 11px;
   vertical-align: middle;
-  line-height: 1.2;
+  line-height: 1.25;
 }
 
-/* Perataan opsional per halaman (aktifkan lewat class di <table>) */
+/* Perataan opsional per halaman */
 .container > table.table-detail-pesanan :is(th:nth-child(5), td:nth-child(5)) {
   text-align: center;
 }
@@ -597,7 +598,7 @@ body:has(.sidebar) > footer {
     height: auto;
     padding: 16px;
     border-right: 0;
-    border-bottom: 1px solid var(--border);
+    border-bottom: 2px solid #041910;
   }
   .sidebar h2 {
     margin-bottom: 10px;
@@ -609,7 +610,7 @@ body:has(.sidebar) > footer {
   }
   .sidebar a.active {
     border-left: none;
-    border-bottom: 2px solid var(--accent);
+    border-bottom: 2px solid #74d3a3;
     border-radius: 6px;
   }
   .container {

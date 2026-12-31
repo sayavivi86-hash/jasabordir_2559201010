@@ -346,8 +346,6 @@ $success = $_GET['success'] ?? '';
             <div class="alert success"><?= aman($pesan_sukses[$success]); ?></div>
         <?php endif; ?>
 
-        <div class="info-box">
-        </div>
 
         <form method="POST" action="pembayaran.php">
             <h3><?= $edit ? "✏️ Edit Data Pembayaran" : "➕ Tambah Data Pembayaran"; ?></h3>
