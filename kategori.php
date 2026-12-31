@@ -198,6 +198,7 @@ $val_nama   = $edit_kategori['nama_kategori'] ?? ($_POST['nama_kategori'] ?? '')
     <div class="sidebar">
         <h2>🧵 Jasa Bordir</h2>
         <a href="index.php">🏠 Dashboard</a>
+        <a href="pelanggan.php">👤 Data Pelanggan</a>
         <a href="kategori.php" class="active">📋 Data Kategori</a>
         <a href="layanan.php">🤝 Data Layanan</a>
         <a href="pesanan.php">✂️ Data Pesanan</a>
